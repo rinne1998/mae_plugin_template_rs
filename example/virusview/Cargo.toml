@@ -1,0 +1,18 @@
+[package]
+name = "virusview_plugin"
+version = "0.1.0"
+edition = "2021"
+description = "MAE 示例插件 - VirusView 查询"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mae_plugin = { path = "../.." }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]}

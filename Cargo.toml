@@ -1,0 +1,26 @@
+[package]
+name = "mae_plugin"
+version = "0.1.0"
+edition = "2021"
+description = "MAE Plugin SDK for Rust - 用Rust开发MAE插件的模板库"
+authors = ["MAE Plugin Developer"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Windows API bindings
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_System_LibraryLoader",
+]}
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+
+[features]
+default = []
