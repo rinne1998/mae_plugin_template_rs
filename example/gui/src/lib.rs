@@ -39,7 +39,7 @@ impl MaePlugin for EguiPlugin {
     }
 
     fn author(&self) -> &str {
-        "MAE Plugin Developer"
+        "ss33"
     }
 
     fn entrypoint(&self, mae: &IMAE) -> bool {

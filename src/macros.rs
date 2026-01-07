@@ -23,6 +23,7 @@ macro_rules! mae_plugin_export {
         };
 
 
+        #[no_mangle]
         unsafe extern "C" fn plugin_version_impl(_this: *mut c_void) -> c_int {
             if let Some(wrapper) = PLUGIN_INSTANCE.get() {
                 wrapper.plugin().version()
@@ -31,6 +32,7 @@ macro_rules! mae_plugin_export {
             }
         }
 
+        #[no_mangle]
         unsafe extern "C" fn plugin_name_impl(
             _this: *mut c_void,
             name: *mut c_char,
@@ -43,6 +45,7 @@ macro_rules! mae_plugin_export {
             }
         }
 
+        #[no_mangle]
         unsafe extern "C" fn plugin_author_impl(
             _this: *mut c_void,
             name: *mut c_char,
@@ -55,6 +58,7 @@ macro_rules! mae_plugin_export {
             }
         }
 
+        #[no_mangle]
         unsafe extern "C" fn plugin_entrypoint_impl(
             _this: *mut c_void,
             mae: *mut c_void,
@@ -71,6 +75,7 @@ macro_rules! mae_plugin_export {
         }
 
         /// 创建插件实例
+        #[no_mangle]
         pub unsafe extern "C" fn CreatePluginInstance() -> *mut $crate::ffi::IPluginObject {
             // 初始化插件
             PLUGIN_INSTANCE.init($plugin_init);
@@ -81,6 +86,7 @@ macro_rules! mae_plugin_export {
             &mut PLUGIN_OBJECT
         }
 
+        #[no_mangle]
         pub unsafe extern "C" fn DestroyPluginInstance(
             _plugin: *mut $crate::ffi::IPluginObject,
         ) {

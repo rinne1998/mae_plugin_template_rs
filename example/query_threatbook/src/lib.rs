@@ -37,7 +37,7 @@ impl MaePlugin for ThreatBookPlugin {
     }
 
     fn author(&self) -> &str {
-        "MAE Plugin Developer"
+        "ss33"
     }
 
     fn entrypoint(&self, mae: &IMAE) -> bool {
